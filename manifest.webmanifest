@@ -1,0 +1,23 @@
+{
+    "name":  "Fiske Futbolu",
+    "short_name":  "Fiske",
+    "start_url":  "./",
+    "scope":  "./",
+    "display":  "standalone",
+    "orientation":  "portrait",
+    "background_color":  "#1f5c35",
+    "theme_color":  "#14532d",
+    "lang":  "tr",
+    "icons":  [
+                  {
+                      "type":  "image/png",
+                      "sizes":  "192x192",
+                      "src":  "ikon-192.png"
+                  },
+                  {
+                      "type":  "image/png",
+                      "sizes":  "512x512",
+                      "src":  "ikon-512.png"
+                  }
+              ]
+}

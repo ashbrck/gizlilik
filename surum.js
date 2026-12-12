@@ -1,0 +1,1 @@
+/* Fiske 1: varsayılan ayarlar */
