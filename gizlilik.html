@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#14532d" />
+  <title>Gizlilik Politikası — Fiske Futbolu</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: calc(16px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
+      background: #f3faf5; color: #10261a; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.55; }
+    main { max-width: 640px; margin: 0 auto; }
+    h1 { margin: 0 0 4px; font-size: 1.35rem; color: #14532d; }
+    h2 { margin: 22px 0 6px; font-size: 1.02rem; color: #14532d; }
+    p, li { font-size: .93rem; }
+    .muted { color: #4b6355; font-size: .82rem; }
+    a { color: #15803d; }
+    .back { display: inline-block; margin-bottom: 14px; font-weight: 800; text-decoration: none; }
+    button { margin-top: 6px; padding: 11px 14px; border: 0; border-radius: 12px; background: #b91c1c; color: #fff; font: inherit; font-weight: 800; }
+    button:disabled { opacity: .6; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="./index.html" id="geri">← Oyuna dön</a>
+    <h1>Gizlilik Politikası</h1>
+    <p class="muted">Fiske Futbolu (com.batstudio.fiskefutbolu) · Son güncelleme: 12 Aralık 2026</p>
+
+    <h2>1. Kısaca</h2>
+    <p>Fiske Futbolu'nda hesap açılmaz; ad, e-posta, telefon numarası, konum, kişiler ya da reklam kimliği toplanmaz. Uygulamada reklam ve uygulama içi satın alma yoktur.</p>
+
+    <h2>2. Telefonda saklananlar</h2>
+    <p>Ses ayarın, çevrimiçi takma adın ve sessize aldığın oyuncular yalnızca telefonunda saklanır. Uygulamayı silince bunlar da silinir.</p>
+
+    <h2>3. Çevrimiçi oyun</h2>
+    <p>Yalnızca "Oyun bul" ya da "Arkadaşınla kodla oyna" seçeneğini kullanırsan Google Firebase hizmetleri devreye girer:</p>
+    <ul>
+      <li><b>Anonim kimlik:</b> Firebase Authentication telefonuna rastgele bir kullanıcı kimliği verir. Bu kimlik seni tanımlamaz; yalnızca odadaki iki oyuncuyu ayırmak için kullanılır.</li>
+      <li><b>Oda kaydı:</b> Firebase Realtime Database'te oda kodu, iki oyuncunun takma adı ve anonim kimliği, maçın durumu (paranın yeri, skor, vuruşlar) ve oyuncuların bağlı olup olmadığı tutulur. Bu bilgiler yalnızca o odadaki iki oyuncu tarafından okunabilir.</li>
+      <li><b>Rakip arama:</b> "Oyun bul" dediğinde takma adın, anonim kimliğin, oda kodun ve arama zamanın bekleyenler listesine yazılır. Bu listeyi o sırada çevrimiçi olan diğer oyuncuların uygulaması okuyabilir. Eşleşince, aramayı bırakınca ya da bağlantın kopunca kaydın listeden silinir.</li>
+      <li><b>Sohbet:</b> Lobi sohbetine yazdığın mesajlar takma adınla ve anonim kimliğinle birlikte saklanır ve çevrimiçi moddaki <b>tüm oyuncular</b> tarafından görülebilir. Oda sohbetindeki mesajları yalnızca o odadaki iki oyuncu görür. Sohbete kişisel bilgi (gerçek ad, telefon, adres) yazma. Mesajlar en geç 1 gün sonra silinebilir hale gelir ve düzenli olarak silinir.</li>
+      <li><b>Bildirimler:</b> Bir mesajı bildirirsen mesajın metni, yazanın takma adı ve anonim kimliği ile senin anonim kimliğin incelenmek üzere saklanır; kuralları çiğneyen hesaplar engellenebilir.</li>
+      <li><b>BlackBerry sürümü:</b> BlackBerry telefonlar Firebase'e doğrudan bağlanamadığı için bu sürümün istekleri sanatlan.com.tr üzerindeki bir aktarma sunucusundan geçer; sunucu yalnızca takma adı ve Firebase giriş anahtarını (en fazla 30 gün) tutar.</li>
+    </ul>
+    <p>Rakip hiç katılmadan odadan çıkarsan oda silinir. Firebase, hizmeti sunmak için bağlantı sırasında IP adresi gibi teknik bilgileri işleyebilir; ayrıntılar için <a href="https://firebase.google.com/support/privacy">Firebase gizlilik bilgileri</a>.</p>
+
+    <h2>4. Verilerini silme</h2>
+    <p>Aşağıdaki düğme telefonundaki takma adı ve anonim çevrimiçi kimliğini siler. Geçmiş odalardaki kayıtların da silinmesini istersen bize yaz; 30 gün içinde sileriz.</p>
+    <button type="button" id="silBtn">Çevrimiçi kimliğimi ve takma adımı sil</button>
+    <p class="muted" id="silMsg" aria-live="polite"></p>
+
+    <h2>5. Çocuklar</h2>
+    <p>Uygulama her yaştan kullanıcıya uygundur ve çocuklardan bilerek kişisel veri toplamaz. Takma ad olarak gerçek adını yazmamanı öneririz.</p>
+
+    <h2>6. Değişiklikler</h2>
+    <p>Bu politika değişirse güncel hali bu sayfada yayımlanır.</p>
+
+    <h2>7. İletişim</h2>
+    <p>Gizlilikle ilgili soruların için: <a href="mailto:ashbrck1@gmail.com?subject=Fiske%20Futbolu%20-%20Gizlilik">ashbrck1@gmail.com</a></p>
+  </main>
+  <script type="module">
+    // Uygulama içinde açıldıysa silme düğmesi çalışır; web'de yalnızca bilgi sayfasıdır.
+    const btn = document.getElementById("silBtn"), msg = document.getElementById("silMsg");
+    if (!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())) {
+      document.getElementById("geri").hidden = true;
+      btn.hidden = true;
+      msg.textContent = "Silmek için uygulamada Gizlilik politikası sayfasındaki düğmeyi kullan ya da bize e-posta gönder.";
+    } else {
+      btn.addEventListener("click", async () => {
+        btn.disabled = true;
+        try {
+          await import("./firebase.js");
+          await window.FiskeFirebase.kimligiSil();
+          localStorage.removeItem("fiske_takma_ad");
+          msg.textContent = "Silindi.";
+        } catch (e) {
+          msg.textContent = "Silinemedi: " + (e && e.message || e);
+        } finally { btn.disabled = false; }
+      });
+    }
+  </script>
+</body>
+</html>
